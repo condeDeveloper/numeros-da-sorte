@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "numeros-da-sorte"
+version = "1.0.0"
+description = "Os numeros da sorte de Ulam por um crivo que apaga posicoes: todo par ate 10^7 e soma de dois deles, e nenhum deixa resto 2 por 3"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "condeDeveloper" }]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.scripts]
+sorte = "sorte.__main__:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["sorte*"]
+
+[tool.pytest.ini_options]
+testpaths = ["testes"]
+addopts = "-q -m 'not pesado'"
+markers = ["pesado: casos grandes, rodados uma vez no job das tabelas"]
